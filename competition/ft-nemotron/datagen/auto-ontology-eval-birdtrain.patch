@@ -1,0 +1,14 @@
+diff --git a/ontology_sql_eval/gym/tasks.py b/ontology_sql_eval/gym/tasks.py
+index 37c34d2..587403c 100644
+--- a/ontology_sql_eval/gym/tasks.py
++++ b/ontology_sql_eval/gym/tasks.py
+@@ -114,6 +114,9 @@ DATASETS: dict[str, DatasetSpec] = {
+     # datasets/bird/ but the databases to datasets/bird/dev/<db_id>/. This is
+     # exactly why name and db_root are separate fields.
+     "bird": DatasetSpec("bird", "sqlite", "bird/dev"),
++    # BIRD Train databases (disjoint from Dev), used only to generate
++    # fine-tuning trajectories. Laid out like bird: birdtrain/dev/<db_id>/.
++    "birdtrain": DatasetSpec("birdtrain", "sqlite", "birdtrain/dev"),
+     "fdabench": DatasetSpec("fdabench", "sqlite", "fdabench"),
+     "wideworldimporters": DatasetSpec(
+         "wideworldimporters", "postgres", "wideworldimporters"

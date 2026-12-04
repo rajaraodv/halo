@@ -1,0 +1,9 @@
+# Core (eval, replay check)
+openai>=1.40
+numpy>=1.26
+sqlglot==30.22.0      # the version the reference run's Auto Ontology used; run_sql's checks depend on its parser
+pandas==2.3.3         # run_sql renders rows through a DataFrame, as Auto Ontology does
+# Local query embedder (only needed when NVIDIA_API_KEY is not set)
+torch>=2.4
+transformers==5.25.1
+huggingface_hub

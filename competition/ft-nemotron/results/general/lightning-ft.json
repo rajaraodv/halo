@@ -1,0 +1,27 @@
+{
+  "ifeval": {
+    "prompt_strict": 0.9001848428835489,
+    "prompt_loose": 0.9205175600739371,
+    "inst_strict": 0.9124700239808153,
+    "inst_loose": 0.9268585131894485,
+    "n": 541,
+    "avg_completion_tokens": 2861.101663585952
+  },
+  "mmlu_pro": {
+    "accuracy": 0.7166666666666667,
+    "n": 300,
+    "avg_completion_tokens": 3171.32
+  },
+  "gsm8k": {
+    "accuracy": 0.9733333333333334,
+    "n": 300,
+    "avg_completion_tokens": 689.36
+  },
+  "bfcl": {
+    "accuracy": 0.895,
+    "simple_accuracy": 0.8875,
+    "multiple_accuracy": 0.91,
+    "n": 600,
+    "avg_completion_tokens": 574.7266666666667
+  }
+}

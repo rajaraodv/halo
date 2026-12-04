@@ -1,0 +1,40 @@
+{
+  "n": 500,
+  "accuracy": 0.468,
+  "by_difficulty": {
+    "challenging": {
+      "n": 102,
+      "accuracy": 0.27450980392156865
+    },
+    "moderate": {
+      "n": 250,
+      "accuracy": 0.448
+    },
+    "simple": {
+      "n": 148,
+      "accuracy": 0.6351351351351351
+    }
+  },
+  "avg_tool_calls": 6.688,
+  "avg_retrieve_calls": 1.412,
+  "avg_run_sql_calls": 4.27,
+  "avg_completion_tokens": 3141.32,
+  "avg_prompt_tokens": 44306.88,
+  "avg_model_calls": 7.074,
+  "end_reasons": {
+    "submitted": 497,
+    "budget_exhausted": 3
+  },
+  "failures": {
+    "wrong_result": 215,
+    "gold_failure_scored": 48,
+    "no_model_output": 3
+  },
+  "seed": 2,
+  "model": "lightning-base",
+  "base_url": "https://6b119d6e9a452457e185f2ac--8000.hf.jobs/v1",
+  "embed_backend": "local",
+  "max_tokens": 16384,
+  "temperature": 0.6,
+  "top_p": 0.95
+}
