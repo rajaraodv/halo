@@ -31,10 +31,10 @@ track: "ft-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Auto Ontology SFT: Nemotron 3.5 Lightning answers 6.8 points more BIRD questions as NVIDIA's text-to-SQL agent"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "NVIDIA Auto Ontology lets an agent answer questions over a SQL database through three tools (retrieve, run_sql, submit). With Nemotron 3.5 Lightning as that agent, it answered 45.9% of BIRD Mini-Dev. We ran Nemotron 3.5 Super (self-hosted vLLM) through the same agent on 18 BIRD train databases that share nothing with the test databases, kept only the 444 episodes whose final SQL returned the gold result, and LoRA-fine-tuned Lightning on them with Halo (8x H200, 13 minutes). The fine-tune answers 52.7% (3 seeds, paired gain +6.8 points, 95% CI 4.0-9.6) while making fewer tool calls (6.7 to 5.8) and reading a third fewer prompt tokens. General skills hold within noise except a 1.8-point dip on BFCL function calling. Everything is under competition/ft-nemotron/: the data generation code, the Halo recipe, and ao_lite, a standalone replica of Auto Ontology's agent and grader that scores any model with one command."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "halo launch sft competition/ft-nemotron/configs/lightning-autoontology-lora.yaml --nproc 8"       # ONE command that reproduces your result
+  config: "competition/ft-nemotron/configs/lightning-autoontology-lora.yaml"        # path of the configuration it uses, if any
+  gpus: 8           # GPUs it needs, 1 to 8, on one node
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 13     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,28 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "BIRD Mini-Dev (500) execution accuracy as the Auto Ontology ReAct agent"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "percent of questions"
+  baseline: 45.9    # headline number WITHOUT your change (base commit, or the base model)
+  value: 52.7       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "eval seeds 0, 1, 2; temperature 0.6, top_p 0.95, max_tokens 16384 per call, thinking on; vLLM 0.27.1 on one H200; local nemotron-3.5-embed-1b query embedder; grader = auto-ontology-eval BIRD exec match (30 s shared limit)"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "Mini-Dev seed 0", baseline: 44.0, value: 52.8}
+    - {label: "Mini-Dev seed 1", baseline: 47.0, value: 53.0}
+    - {label: "Mini-Dev seed 2", baseline: 46.8, value: 52.2}
+    - {label: "Mini-Dev avg tool calls per question (lower is better)", baseline: 6.7, value: 5.8}
+    - {label: "Mini-Dev avg prompt tokens per question, thousands (lower is better)", baseline: 44.1, value: 29.3}
+    - {label: "IFEval prompt-level strict, 541 prompts, 1 seed", baseline: 90.6, value: 90.0}
+    - {label: "MMLU-Pro, 300 questions, 1 seed", baseline: 73.0, value: 71.7}
+    - {label: "GSM8K, 300 problems, 1 seed", baseline: 97.0, value: 97.3}
+    - {label: "BFCL v3 simple+multiple, 600 cases, 1 seed", baseline: 91.3, value: 89.5}
+  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +112,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "rajaraodv100/nemotron-3.5-lightning-autoontology-sft"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "competition/ft-nemotron/configs/lightning-autoontology-lora.yaml"            # path of the Halo config you trained with
+  command: "halo launch sft competition/ft-nemotron/configs/lightning-autoontology-lora.yaml --nproc 8"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "rajaraodv100/auto-ontology-bird-react-sft"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/ft-nemotron/datagen"      # path of the code that generated it
+  generated_with: ["HF Jobs (self-hosted vLLM 0.32.0): nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "HF Jobs (self-hosted vLLM 0.27.1): nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", "NVIDIA API: nvidia/nemotron-3.5-embed-1b", "NVIDIA API: nvidia/nemotron-3.5-rerank-8b"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash competition/ft-nemotron/eval.sh MODEL_ID"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/ft-nemotron/ao_lite/data/minidev.json (BIRD Mini-Dev, 500 questions; the 11 BIRD dev SQLite databases download on first run, SHA-256 checked)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -149,16 +159,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["https://github.com/NVIDIA/auto-ontology-eval", "https://bird-bench.github.io (BIRD train/dev databases, Mini-Dev)", "Halo examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+limitations: "One domain (text-to-SQL through Auto Ontology on SQLite). Training used 444 episodes from 18 BIRD train databases; we did not test on other databases or the Postgres deployment. BFCL function calling drops 1.8 points (91.3 to 89.5, borderline, paired z about -2); IFEval and MMLU-Pro move within about 1 point; general checks ran with 1 seed. The 48 Mini-Dev gold queries that fail on SQLite cap any model at 452 of 500."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
