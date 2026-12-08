@@ -6,6 +6,7 @@
 # Base model:  nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 # Fine-tune:   rajaraodv100/nemotron-3.5-lightning-autoontology-sft
 #
+# vLLM gets 85% of GPU memory; the rest is for the local query embedder.
 # Needs one H100/H200 and vLLM (tested with the vllm/vllm-openai:v0.27.1 image). To score a model that is
 # already served, set BASE_URL (and OPENAI_API_KEY if the server wants one); the script then skips vLLM.
 set -euo pipefail
@@ -20,6 +21,7 @@ if [ -z "${BASE_URL:-}" ]; then
   BASE_URL=http://127.0.0.1:8000/v1
   vllm serve "$MODEL" --served-model-name "$NAME" --host 127.0.0.1 --port 8000 --trust-remote-code \
     --max-num-seqs 128 --max-model-len 131072 --enable-prefix-caching --mamba-ssm-cache-dtype float32 \
+    --gpu-memory-utilization 0.85 \
     --reasoning-parser nemotron_v3 --tool-call-parser qwen3_coder --enable-auto-tool-choice \
     > "$OUT/vllm.log" 2>&1 &
   VLLM_PID=$!
