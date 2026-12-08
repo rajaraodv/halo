@@ -30,9 +30,9 @@ if [ -z "${BASE_URL:-}" ]; then
   done
 fi
 
-# The eval's own environment, outside vLLM's.
+# The eval's own environment. It reuses the image's torch (system site packages) and pins the rest.
 if [ ! -x "$HERE/.venv/bin/python" ]; then
-  python3 -m venv "$HERE/.venv"
+  python3 -m venv --system-site-packages "$HERE/.venv"
   "$HERE/.venv/bin/pip" install -q -r "$HERE/ao_lite/requirements.txt"
 fi
 cd "$HERE"
