@@ -1,0 +1,38 @@
+{
+  "n": 500,
+  "accuracy": 0.564,
+  "by_difficulty": {
+    "challenging": {
+      "n": 102,
+      "accuracy": 0.3333333333333333
+    },
+    "moderate": {
+      "n": 250,
+      "accuracy": 0.58
+    },
+    "simple": {
+      "n": 148,
+      "accuracy": 0.6959459459459459
+    }
+  },
+  "avg_tool_calls": 5.074,
+  "avg_retrieve_calls": 1.626,
+  "avg_run_sql_calls": 2.414,
+  "avg_completion_tokens": 2165.742,
+  "avg_prompt_tokens": 21032.372,
+  "avg_model_calls": 4.36,
+  "end_reasons": {
+    "submitted": 500
+  },
+  "failures": {
+    "wrong_result": 169,
+    "gold_failure_scored": 49
+  },
+  "seed": 2,
+  "model": "nemotron-3.5-super-120b-a12b",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "embed_backend": "local",
+  "max_tokens": 16384,
+  "temperature": 0.6,
+  "top_p": 0.95
+}

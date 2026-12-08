@@ -17,10 +17,11 @@ NVIDIA Auto Ontology answers questions over a SQL database with a ReAct agent th
 
 ## Result
 
-BIRD Mini-Dev (500 questions), execution accuracy as the Auto Ontology agent: **45.9% → 52.7%** (3 eval seeds; paired gain +6.8 points, 95% CI 4.0–9.6). Model `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` served with vLLM 0.27.1 on one H200; temperature 0.6, top_p 0.95, max_tokens 16384 per call, thinking on. Training seed 42.
+BIRD Mini-Dev (500 questions), execution accuracy as the Auto Ontology agent: **45.9% → 52.7%** (3 eval seeds; paired gain +6.8 points, 95% CI 4.0–9.6). For scale, the 120B teacher Nemotron 3.5 Super scores 56.9% on the same eval, so the fine-tune closes 62% of the gap on one GPU. Model `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` served with vLLM 0.27.1 on one H200; temperature 0.6, top_p 0.95, max_tokens 16384 per call, thinking on. Training seed 42.
 
 | Point | Base | Fine-tune |
 |---|---|---|
+| Nemotron 3.5 Super (teacher, 4× active parameters), same eval, 3 seeds | — | 56.9 (reference) |
 | Mini-Dev seed 0 | 44.0 | 52.8 |
 | Mini-Dev seed 1 | 47.0 | 53.0 |
 | Mini-Dev seed 2 | 46.8 | 52.2 |
