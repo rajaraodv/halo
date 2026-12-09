@@ -10,6 +10,9 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: none
 - Team lead: @rajaraodv
 - Branch of the public fork that holds the final code: work
+- Write-up: https://huggingface.co/spaces/rajaraodv100/nemotron-lightning-autoontology
+- Model: https://huggingface.co/rajaraodv100/nemotron-3.5-lightning-autoontology-sft · Dataset: https://huggingface.co/datasets/rajaraodv100/auto-ontology-bird-react-sft
+- Agent trajectories: https://huggingface.co/datasets/rajaraodv100/halo-nemotron-autoontology-trajectories
 
 ## What changed and why
 
