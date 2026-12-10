@@ -122,7 +122,7 @@ finetune:
   generated_with: ["HF Jobs (self-hosted vLLM 0.32.0): nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "HF Jobs (self-hosted vLLM 0.27.1): nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", "NVIDIA API: nvidia/nemotron-3.5-embed-1b", "NVIDIA API: nvidia/nemotron-3.5-rerank-8b"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/ft-nemotron/eval.sh MODEL_ID"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/ft-nemotron/ao_lite/data/minidev.json (BIRD Mini-Dev, 500 questions; the 11 BIRD dev SQLite databases download on first run, SHA-256 checked)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/rajaraodv/status/2130868527800451447"           # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
